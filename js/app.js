@@ -1,5 +1,5 @@
-// TonyTabs Application v1.0
-const APP_VERSION = '1.0';
+// TonyTabs Application v1.1
+const APP_VERSION = '1.1';
 
 // Class to handle tab operations
 class TabManager {
