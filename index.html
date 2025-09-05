@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TonyTabs v1.0</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Quill Rich Text Editor -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1>TonyTabs <span class="version-badge">v1.0</span></h1>
+                <div class="search-container">
+                    <input type="text" id="searchTabs" placeholder="Buscar pestañas...">
+                </div>
+            </div>
+            <div class="filter-tabs">
+                <button id="allTabsFilter" class="filter-tab active" data-filter="all">Todas</button>
+                <button id="favoritesFilter" class="filter-tab" data-filter="favorites">Favoritas</button>
+            </div>
+            <div class="tab-list" id="tabList">
+                <!-- Tab items will be added here dynamically -->
+            </div>
+            <div class="sidebar-actions">
+                <button id="addTabBtn" class="add-tab-btn">
+                    <i class="fas fa-plus"></i> New Tab
+                </button>
+                <div class="action-buttons">
+                    <button id="exportTabsBtn" class="action-btn" title="Export Tabs">
+                        <i class="fas fa-file-export"></i>
+                    </button>
+                    <button id="importTabsBtn" class="action-btn" title="Import Tabs">
+                        <i class="fas fa-file-import"></i>
+                    </button>
+                    <button id="importTablatureBtn" class="action-btn" title="Import Tablature">
+                        <i class="fas fa-guitar"></i>
+                    </button>
+                    <button id="toggleThemeBtn" class="action-btn" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="tab-content" id="tabContent">
+                <!-- Tab content will be displayed here -->
+                <div class="welcome-screen">
+                    <h2>Welcome to TonyTabs</h2>
+                    <p>Create a new tab to get started!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for adding a new tab -->
+    <div class="modal-compact" id="addTabModal">
+        <div class="modal-header">
+            <h2 class="modal-title">Add New Tab</h2>
+            <button type="submit" form="addTabForm" class="btn header-btn">Save Tab</button>
+            <span class="close">&times;</span>
+        </div>
+        <div class="modal-content">
+            <form id="addTabForm">
+                <div class="form-group">
+                    <label for="tabName">Tab Name:</label>
+                    <input type="text" id="tabName" required>
+                </div>
+                <div class="form-group">
+                    <label for="artist">Artist:</label>
+                    <input type="text" id="artist" required>
+                </div>
+                <div class="form-group">
+                    <label for="youtubeLink">YouTube Link (optional):</label>
+                    <input type="url" id="youtubeLink" placeholder="https://www.youtube.com/watch?v=...">
+                </div>
+                <div class="form-group">
+                    <label for="spotifyLink">Spotify Link (optional):</label>
+                    <input type="url" id="spotifyLink" placeholder="https://open.spotify.com/track/...">
+                </div>
+                <div class="form-group checkbox-group">
+                    <label for="tabIsFavorite">
+                        <input type="checkbox" id="tabIsFavorite">
+                        Add to favorites
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label for="tabContent">Tab Content:</label>
+                    <div id="tabContentEditor" class="rich-editor"></div>
+                    <input type="hidden" id="tabContent">
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for editing a tab -->
+    <div class="modal-compact" id="editTabModal">
+        <div class="modal-header">
+            <h2 class="modal-title">Edit Tab</h2>
+            <button type="submit" form="editTabForm" class="btn header-btn">Update Tab</button>
+            <span class="close">&times;</span>
+        </div>
+        <div class="modal-content">
+            <form id="editTabForm">
+                <input type="hidden" id="editTabId">
+                <div class="form-group">
+                    <label for="editTabName">Tab Name:</label>
+                    <input type="text" id="editTabName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editArtist">Artist:</label>
+                    <input type="text" id="editArtist" required>
+                </div>
+                <div class="form-group">
+                    <label for="editYoutubeLink">YouTube Link (optional):</label>
+                    <input type="url" id="editYoutubeLink" placeholder="https://www.youtube.com/watch?v=...">
+                </div>
+                <div class="form-group">
+                    <label for="editSpotifyLink">Spotify Link (optional):</label>
+                    <input type="url" id="editSpotifyLink" placeholder="https://open.spotify.com/track/...">
+                </div>
+                <div class="form-group checkbox-group">
+                    <label for="editTabIsFavorite">
+                        <input type="checkbox" id="editTabIsFavorite">
+                        Add to favorites
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label for="editTabContent">Tab Content:</label>
+                    <div id="editTabContentEditor" class="rich-editor"></div>
+                    <input type="hidden" id="editTabContent">
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Import tabs modal -->
+    <div class="modal-compact" id="importTabsModal">
+        <div class="modal-header">
+            <h2 class="modal-title">Import Tabs</h2>
+            <span class="close">&times;</span>
+        </div>
+        <div class="modal-content">
+            <form id="importTabsForm">
+                <div class="form-group">
+                    <label for="importFile">Select a JSON file:</label>
+                    <input type="file" id="importFile" accept=".json">
+                </div>
+                <div class="form-options">
+                    <label>
+                        <input type="radio" name="importOption" value="replace" checked> Replace all tabs
+                    </label>
+                    <label>
+                        <input type="radio" name="importOption" value="append"> Add to existing tabs
+                    </label>
+                </div>
+                <div class="button-group">
+                    <button type="submit" class="btn">Import</button>
+                    <button type="button" class="btn btn-cancel" id="cancelImportBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Import tablature modal -->
+    <div class="modal-compact" id="importTablatureModal">
+        <div class="modal-header">
+            <h2 class="modal-title">Import Tablature</h2>
+            <span class="close">&times;</span>
+        </div>
+        <div class="modal-content">
+            <form id="importTablatureForm">
+                <div class="form-group">
+                    <label for="tablatureName">Song Name:</label>
+                    <input type="text" id="tablatureName" required>
+                </div>
+                <div class="form-group">
+                    <label for="tablatureArtist">Artist:</label>
+                    <input type="text" id="tablatureArtist" required>
+                </div>
+                <div class="form-group">
+                    <label for="youtubeLink">YouTube Link (optional):</label>
+                    <input type="url" id="youtubeLink" placeholder="https://www.youtube.com/watch?v=...">
+                </div>
+                <div class="form-group">
+                    <label for="spotifyLink">Spotify Link (optional):</label>
+                    <input type="url" id="spotifyLink" placeholder="https://open.spotify.com/track/...">
+                </div>
+                <div class="tab-choice">
+                    <div class="choice-label">Select tablature source:</div>
+                    <div class="choice-options">
+                        <label>
+                            <input type="radio" name="tablatureSource" value="text" checked> Enter text manually
+                        </label>
+                        <label>
+                            <input type="radio" name="tablatureSource" value="file"> Import from text file
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group" id="tablatureTextGroup">
+                    <label for="tablatureContent">Tablature:</label>
+                    <textarea id="tablatureContent" rows="15" placeholder="Paste your tablature here..."></textarea>
+                </div>
+                <div class="form-group" id="tablatureFileGroup" style="display: none;">
+                    <label for="tablatureFile">Select text file:</label>
+                    <input type="file" id="tablatureFile" accept=".txt,.tab,.gp,.gp3,.gp4,.gp5">
+                </div>
+                <div class="button-group">
+                    <button type="submit" class="btn">Import</button>
+                    <button type="button" class="btn btn-cancel" id="cancelTablatureBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

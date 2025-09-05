@@ -1,0 +1,838 @@
+/* Base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --bg-color: #f5f5f5;
+    --text-color: #333;
+    --sidebar-bg: #2c3e50;
+    --sidebar-text: white;
+    --sidebar-border: #34495e;
+    --primary-color: #3498db;
+    --primary-hover: #2980b9;
+    --modal-bg: white;
+    --input-bg: white;
+    --input-border: #ddd;
+}
+
+.dark-theme {
+    --bg-color: #222;
+    --text-color: #f5f5f5;
+    --sidebar-bg: #1a1a1a;
+    --sidebar-text: #f5f5f5;
+    --sidebar-border: #333;
+    --primary-color: #2c3e50;
+    --primary-hover: #34495e;
+    --modal-bg: #333;
+    --input-bg: #444;
+    --input-border: #555;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sidebar styles */
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: background-color 0.3s;
+}
+
+.sidebar-header {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--sidebar-border);
+}
+
+.sidebar-header h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.version-badge {
+    font-size: 0.75rem;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: 8px;
+    font-weight: normal;
+}
+
+.search-container {
+    margin-top: 10px;
+}
+
+#searchTabs {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--sidebar-border);
+    border-radius: 4px;
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-text);
+}
+
+#searchTabs::placeholder {
+    color: #7f8c8d;
+}
+
+.tab-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 10px 0;
+}
+
+.tab-item {
+    padding: 12px 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.2s;
+}
+
+.tab-item:hover {
+    background-color: var(--sidebar-border);
+}
+
+.tab-item.active {
+    background-color: var(--primary-color);
+}
+
+.tab-content-wrapper {
+    width: 100%;
+}
+
+.tab-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.tab-artist {
+    font-size: 12px;
+    color: var(--sidebar-text);
+    opacity: 0.8;
+}
+
+.tab-name {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.tab-action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.tab-media-icons {
+    display: flex;
+    gap: 6px;
+}
+
+.tab-media-icon {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.tab-media-icon.youtube {
+    color: #FF0000;
+}
+
+.tab-media-icon.spotify {
+    color: #1DB954;
+}
+
+.tab-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.tab-actions button {
+    background: none;
+    border: none;
+    color: var(--sidebar-text);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.tab-actions button:hover {
+    color: #e74c3c;
+}
+
+.favorite-btn {
+    color: var(--sidebar-text);
+    opacity: 0.5;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.favorite-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.favorite-btn.active {
+    color: #f1c40f;
+    opacity: 1;
+}
+
+/* Filter tabs styles */
+.filter-tabs {
+    padding: 10px 20px;
+    display: flex;
+    gap: 10px;
+    border-bottom: 1px solid var(--sidebar-border);
+}
+
+.filter-tab {
+    background: none;
+    border: none;
+    color: var(--sidebar-text);
+    cursor: pointer;
+    opacity: 0.7;
+    font-size: 14px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.filter-tab:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.filter-tab.active {
+    opacity: 1;
+    background-color: var(--primary-color);
+    font-weight: bold;
+}
+
+.sidebar-actions {
+    padding: 15px;
+    border-top: 1px solid var(--sidebar-border);
+}
+
+.add-tab-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--primary-color);
+    color: var(--sidebar-text);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.add-tab-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.action-btn {
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    border: 1px solid var(--sidebar-border);
+    border-radius: 4px;
+    padding: 8px 12px;
+    cursor: pointer;
+    flex: 1;
+    margin: 0 5px;
+    transition: background-color 0.2s;
+}
+
+.action-btn:hover {
+    background-color: var(--sidebar-border);
+}
+
+/* Main content styles */
+.main-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background-color: var(--bg-color);
+}
+
+.tab-content {
+    height: 100%;
+}
+
+.welcome-screen {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #7f8c8d;
+}
+
+.welcome-screen h2 {
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Contenedor modal compacto y movible */
+.modal-compact {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    width: 320px;
+    max-width: 95%;
+    background-color: var(--modal-bg);
+    border-radius: 8px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+    min-width: 250px;
+    resize: both;
+    overflow: hidden;
+    /* Posición inicial centrada */
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.modal-content {
+    background-color: var(--modal-bg);
+    color: var(--text-color);
+    margin: 2% auto;
+    padding: 15px;
+    width: 40%;
+    max-width: 500px;
+    min-width: 280px;
+    max-height: 80vh; /* Limitación de altura máxima */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    resize: both;
+    overflow: auto;
+}
+
+/* Contenido para modales compactos */
+.modal-compact .modal-content {
+    width: 100%;
+    margin: 0;
+    padding: 0 12px 12px 12px;
+    max-height: 75vh;
+    border-radius: 0;
+    box-shadow: none;
+    overflow-y: auto;
+}
+
+/* Estilos específicos para el modal de importación de tablatura */
+#importTablatureModal .modal-content {
+    max-height: 500px; /* Altura específica para este modal */
+}
+
+/* Estilos específicos para el modal de edición */
+#editTabModal .modal-content,
+#addTabModal .modal-content {
+    height: auto;
+    max-height: 80vh;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--input-border);
+    cursor: move;
+}
+
+.modal-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+    flex: 1;
+}
+
+/* Botón en la cabecera del modal */
+.header-btn {
+    padding: 3px 8px;
+    margin-right: 10px;
+    font-size: 11px;
+    height: auto;
+    line-height: 1.5;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.header-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.close {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.form-group {
+    margin-bottom: 8px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 2px;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 5px;
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+    font-size: 12px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    height: 28px;
+}
+
+/* Ajustes específicos para el editor de texto enriquecido */
+.rich-editor {
+    height: 120px; /* Altura muy reducida */
+    font-size: 12px;
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+}
+
+/* El contenedor del editor Quill */
+.ql-container.ql-snow {
+    border: none !important;
+    border-top: 1px solid var(--input-border) !important;
+}
+
+/* El área de edición en sí */
+.ql-editor {
+    height: 80px; /* Menor que la altura del contenedor para dar espacio a la barra */
+    min-height: 80px;
+    overflow-y: auto;
+    font-size: 12px;
+    padding: 6px !important;
+}
+
+/* Hacer la barra de herramientas de Quill mucho más compacta */
+.ql-toolbar.ql-snow {
+    padding: 2px !important;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    border: none !important;
+}
+
+.ql-toolbar .ql-formats {
+    margin-right: 4px !important;
+    margin-bottom: 2px !important;
+}
+
+.form-group textarea#tablatureContent {
+    font-family: monospace;
+    white-space: pre;
+    overflow-x: auto;
+    height: 100px; /* Altura mucho más reducida para el área de tablatura */
+    font-size: 11px;
+}
+
+.form-options {
+    margin-bottom: 15px;
+}
+
+.form-options label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.tab-choice {
+    margin-bottom: 15px;
+}
+
+.choice-label {
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.choice-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.choice-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn {
+    padding: 5px 10px;
+    background-color: var(--primary-color);
+    color: var(--sidebar-text);
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    height: 26px;
+    line-height: 1;
+}
+
+.btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-cancel {
+    background-color: #e74c3c;
+}
+
+.btn-cancel:hover {
+    background-color: #c0392b;
+}
+
+.button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.button-group .btn {
+    flex: 1;
+}
+
+/* Tab content styling */
+.tab-content-item {
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+/* Ensure pre tags have visible text */
+pre {
+    color: var(--text-color);
+    font-family: monospace;
+    white-space: pre;
+    overflow-x: auto;
+}
+
+/* Tablature container styles */
+.tablature-container {
+    position: relative;
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+    background-color: var(--modal-bg);
+    max-width: 800px;
+    min-width: 300px;
+    min-height: 200px;
+    margin: 0 auto;
+    overflow: hidden;
+    resize: none; /* Desactivar redimensionamiento */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    cursor: default; /* Cambiar el cursor para indicar que no es movible */
+}
+
+.tablature-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background-color: var(--primary-color);
+    color: var(--sidebar-text);
+    border-bottom: 1px solid var(--input-border);
+}
+
+.tablature-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.resize-handle {
+    cursor: nwse-resize;
+    color: var(--sidebar-text);
+    padding: 5px;
+    font-size: 12px;
+}
+
+.resize-handle:hover {
+    color: #f1c40f;
+}
+
+.scrollable-content {
+    padding: 15px;
+    max-height: 60vh; /* Altura máxima fija relativa a la altura de la ventana */
+    height: 400px; /* Altura fija por defecto */
+    overflow-y: auto;
+    border-top: 1px solid var(--input-border);
+    color: var(--text-color); /* Ensure text is visible */
+}
+
+.scrollable-content * {
+    color: inherit; /* Ensure all child elements inherit the text color */
+}
+
+.music-links {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--input-border);
+}
+
+.music-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    background-color: var(--primary-color);
+    color: var(--sidebar-text);
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 12px;
+    transition: background-color 0.2s;
+}
+
+.music-link:hover {
+    background-color: var(--primary-hover);
+}
+
+.youtube-link {
+    background-color: #FF0000;
+}
+
+.youtube-link:hover {
+    background-color: #CC0000;
+}
+
+.spotify-link {
+    background-color: #1DB954;
+}
+
+.spotify-link:hover {
+    background-color: #169C46;
+}
+
+/* YouTube embed container */
+.youtube-embed-container {
+    position: absolute;
+    width: 250px;
+    height: 180px;
+    left: 0;
+    top: 60px; /* Posición justo debajo del nombre de la canción */
+    border: 2px solid var(--input-border);
+    border-radius: 4px;
+    overflow: hidden;
+    z-index: 100;
+    cursor: move; /* Indicador visual de que se puede arrastrar */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Spotify embed container */
+.spotify-embed-container {
+    position: absolute;
+    width: 250px;
+    height: 352px; /* Altura estándar para un embed de Spotify para una canción */
+    right: 0;
+    top: 60px;
+    border: 2px solid var(--input-border);
+    border-radius: 4px;
+    overflow: hidden;
+    z-index: 100;
+    cursor: move;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    background-color: #000;
+}
+
+.youtube-embed-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+}
+
+.embed-controls button {
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.embed-controls button:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+/* Tablature controls and scrolling */
+.tablature-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+}
+
+.scroll-speed {
+    width: 150px;
+}
+
+/* Estilos para los acordes extraídos */
+.extracted-chords {
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.chord-tag {
+    display: inline-block;
+    padding: 4px 8px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 4px;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.extracted-chords-title {
+    font-weight: bold;
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+.scrollable-content {
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 10px;
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+    color: var(--text-color); /* Ensure text is visible */
+}
+
+.scrollable-content * {
+    color: inherit; /* Ensure all child elements inherit the text color */
+}
+
+/* Rich text editor styles */
+.rich-editor {
+    height: 200px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.ql-toolbar.ql-snow {
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+
+.ql-container.ql-snow {
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+    font-size: 14px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Estilos para el filtro de favoritos y mensajes vacíos */
+.empty-filter-message {
+    text-align: center;
+    padding: 20px;
+    color: var(--sidebar-text);
+    opacity: 0.7;
+    font-style: italic;
+}
+
+/* Estilos para el checkbox de favoritos */
+.checkbox-group {
+    margin-bottom: 6px;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+    margin: 0;
+}

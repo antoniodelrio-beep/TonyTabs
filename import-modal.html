@@ -1,0 +1,22 @@
+<!-- Import tabs modal -->
+<div class="modal" id="importTabsModal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Import Tabs</h2>
+        <form id="importTabsForm">
+            <div class="form-group">
+                <label for="importFile">Select a JSON file:</label>
+                <input type="file" id="importFile" accept=".json">
+            </div>
+            <div class="form-options">
+                <label>
+                    <input type="radio" name="importOption" value="replace" checked> Replace all tabs
+                </label>
+                <label>
+                    <input type="radio" name="importOption" value="append"> Add to existing tabs
+                </label>
+            </div>
+            <button type="submit" class="btn">Import</button>
+        </form>
+    </div>
+</div>
