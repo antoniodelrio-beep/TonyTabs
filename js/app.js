@@ -442,22 +442,63 @@ class TabManager {
             musicLinksHtml = '<div class="music-links">';
             
             if (tab.youtubeLink) {
+                // Extract YouTube video ID for direct link
+                let directVideoId = '';
+                try {
+                    if (tab.youtubeLink.includes('youtu.be/')) {
+                        directVideoId = tab.youtubeLink.split('youtu.be/')[1].split('?')[0];
+                    } else if (tab.youtubeLink.includes('youtube.com/watch')) {
+                        const urlParams = new URLSearchParams(tab.youtubeLink.split('?')[1]);
+                        directVideoId = urlParams.get('v');
+                    } else if (tab.youtubeLink.includes('youtube.com/embed/')) {
+                        directVideoId = tab.youtubeLink.split('youtube.com/embed/')[1].split('?')[0];
+                    }
+                } catch (error) {
+                    console.error('Error extracting YouTube ID:', error);
+                }
+                
+                // Enlace para mostrar en la interfaz incrustada
                 musicLinksHtml += `
                     <a href="#" class="music-link youtube-link" id="toggleYoutubeBtn">
                         <i class="fab fa-youtube"></i> <span class="toggle-text">Show YouTube</span>
                     </a>
                 `;
                 
+                // Enlace para abrir directamente en YouTube
+                if (directVideoId) {
+                    musicLinksHtml += `
+                        <a href="https://www.youtube.com/watch?v=${directVideoId}" target="_blank" class="music-link youtube-link-external">
+                            <i class="fas fa-external-link-alt"></i> <span class="toggle-text">Ver en YouTube</span>
+                        </a>
+                    `;
+                }
+                
                 // Extract YouTube video ID from link
                 let videoId = '';
-                if (tab.youtubeLink.includes('youtu.be/')) {
-                    videoId = tab.youtubeLink.split('youtu.be/')[1];
-                } else if (tab.youtubeLink.includes('youtube.com/watch?v=')) {
-                    videoId = tab.youtubeLink.split('v=')[1];
-                    const ampersandPosition = videoId.indexOf('&');
-                    if (ampersandPosition !== -1) {
-                        videoId = videoId.substring(0, ampersandPosition);
+                try {
+                    if (!tab.youtubeLink) {
+                        console.error('YouTube link is empty');
+                    } else if (tab.youtubeLink.includes('youtu.be/')) {
+                        // Formato corto: https://youtu.be/XXXXXXXXXXX
+                        videoId = tab.youtubeLink.split('youtu.be/')[1].split('?')[0];
+                    } else if (tab.youtubeLink.includes('youtube.com/watch')) {
+                        // Formato largo: https://www.youtube.com/watch?v=XXXXXXXXXXX
+                        const urlParams = new URLSearchParams(tab.youtubeLink.split('?')[1]);
+                        videoId = urlParams.get('v');
+                    } else if (tab.youtubeLink.includes('youtube.com/embed/')) {
+                        // Formato embed: https://www.youtube.com/embed/XXXXXXXXXXX
+                        videoId = tab.youtubeLink.split('youtube.com/embed/')[1].split('?')[0];
+                    } else {
+                        // Intentar extraer directamente si parece ser un ID de video
+                        const possibleId = tab.youtubeLink.trim();
+                        if (/^[a-zA-Z0-9_-]{11}$/.test(possibleId)) {
+                            videoId = possibleId;
+                        } else {
+                            console.error('No se pudo identificar el formato del enlace de YouTube:', tab.youtubeLink);
+                        }
                     }
+                } catch (error) {
+                    console.error('Error al procesar el enlace de YouTube:', error);
                 }
                 
                 if (videoId) {
@@ -466,15 +507,46 @@ class TabManager {
                             <div class="youtube-embed-controls">
                                 <button id="closeYoutubeBtn"><i class="fas fa-times"></i></button>
                             </div>
-                            <iframe 
-                                width="100%" 
-                                height="100%" 
-                                src="https://www.youtube.com/embed/${videoId}" 
-                                title="YouTube video player" 
-                                frameborder="0" 
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                                allowfullscreen>
-                            </iframe>
+                            <div class="youtube-content-wrapper" style="position: relative;">
+                                <iframe 
+                                    id="youtube-iframe"
+                                    width="100%" 
+                                    height="100%" 
+                                    src="https://www.youtube.com/embed/${videoId}?enablejsapi=1" 
+                                    title="YouTube video player" 
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen>
+                                </iframe>
+                                <div class="youtube-fallback" style="display: none;">
+                                    <p>El video no se puede reproducir incrustado.</p>
+                                    <p>Esto puede deberse a restricciones del video o de conectividad.</p>
+                                    <a href="https://www.youtube.com/watch?v=${videoId}" target="_blank" class="button youtube-link-external">
+                                        <i class="fab fa-youtube"></i> Ver en YouTube
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else if (tab.youtubeLink) {
+                    // Mostrar un mensaje de error si no se pudo extraer el ID pero hay un enlace
+                    youtubeEmbedHtml = `
+                        <div class="youtube-embed-container" style="display: none;">
+                            <div class="youtube-embed-controls">
+                                <button id="closeYoutubeBtn"><i class="fas fa-times"></i></button>
+                            </div>
+                            <div class="youtube-error">
+                                <p>No se pudo cargar el video. El enlace proporcionado no es válido.</p>
+                                <p>Enlace: ${tab.youtubeLink}</p>
+                                <p>Por favor, usa un enlace de YouTube con formato:</p>
+                                <ul>
+                                    <li>https://www.youtube.com/watch?v=XXXXXXXXXXX</li>
+                                    <li>https://youtu.be/XXXXXXXXXXX</li>
+                                </ul>
+                                <a href="${tab.youtubeLink}" target="_blank" class="youtube-external-link">
+                                    <i class="fab fa-youtube"></i> Intenta ver en YouTube
+                                </a>
+                            </div>
                         </div>
                     `;
                 }
@@ -562,6 +634,73 @@ class TabManager {
                     const toggleText = toggleBtn.querySelector('.toggle-text');
                     if (toggleText) {
                         toggleText.textContent = isShown ? 'Show YouTube' : 'Hide YouTube';
+                    }
+                    
+                    // Si estamos mostrando el contenedor y tiene un iframe, recargar el src para forzar la carga
+                    if (!isShown) {
+                        const iframe = youtubeContainer.querySelector('iframe');
+                        const fallbackElement = youtubeContainer.querySelector('.youtube-fallback');
+                        
+                        // Asegurarse de que el fallback esté oculto inicialmente
+                        if (fallbackElement) fallbackElement.style.display = 'none';
+                        
+                        if (iframe && iframe.src) {
+                            // Configurar un detector de errores para el iframe
+                            iframe.onerror = function() {
+                                console.log("Error de carga de iframe detectado");
+                                if (fallbackElement) fallbackElement.style.display = 'flex';
+                            };
+                            
+                            // Verificar si se puede cargar el iframe después de un tiempo
+                            setTimeout(() => {
+                                try {
+                                    // Verificar si el iframe está accesible
+                                    if (iframe.contentWindow) {
+                                        // Intentar acceder al contenido (esto puede arrojar un error de seguridad)
+                                        try {
+                                            if (iframe.contentWindow.document.body.innerHTML === '') {
+                                                console.log("Iframe vacío detectado");
+                                                if (fallbackElement) fallbackElement.style.display = 'flex';
+                                            }
+                                        } catch (e) {
+                                            // Error de seguridad de origen cruzado es normal, pero significa que el iframe cargó
+                                            console.log("Error de seguridad al acceder al iframe (esto es normal):", e);
+                                        }
+                                    } else {
+                                        console.log("contentWindow no disponible");
+                                        if (fallbackElement) fallbackElement.style.display = 'flex';
+                                    }
+                                } catch (e) {
+                                    // Si hay un error, mostrar el respaldo
+                                    console.error('No se pudo acceder al iframe:', e);
+                                    if (fallbackElement) fallbackElement.style.display = 'flex';
+                                }
+                            }, 2000);
+                            
+                            // También verificar si el contenido real se cargó usando un método más confiable
+                            window.addEventListener('message', function(event) {
+                                // Solo procesar mensajes de YouTube
+                                if (event.origin !== 'https://www.youtube.com') return;
+                                
+                                try {
+                                    const data = JSON.parse(event.data);
+                                    // Si recibimos un evento de error, mostrar el respaldo
+                                    if (data.event === 'onError') {
+                                        console.log("Error de YouTube detectado via postMessage");
+                                        if (fallbackElement) fallbackElement.style.display = 'flex';
+                                    }
+                                } catch (e) {
+                                    // No es un mensaje JSON, ignorar
+                                }
+                            });
+                            
+                            // Forzar recarga del iframe
+                            const currentSrc = iframe.src;
+                            iframe.src = '';
+                            setTimeout(() => {
+                                iframe.src = currentSrc;
+                            }, 100);
+                        }
                     }
                     
                     // Ocultar el contenedor de Spotify si está visible
