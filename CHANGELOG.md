@@ -1,5 +1,20 @@
 # Historial de cambios - TonyTabs
 
+## v1.1 - 05/09/2025
+
+### Nuevas mejoras
+
+- Mejora en la integración de YouTube con enlaces externos directos
+- Mejor manejo de errores en la carga de videos de YouTube
+- Detección y respuesta automática cuando los videos no se pueden incrustar
+- Mensaje informativo para guiar al usuario cuando un video no está disponible
+
+### Correcciones
+
+- Corrección de duplicaciones en las reglas CSS
+- Mejor visualización del enlace externo a YouTube
+- Manejo mejorado de errores en la carga de iframes
+
 ## v1.0 - 05/09/2025
 
 ### Agregado
