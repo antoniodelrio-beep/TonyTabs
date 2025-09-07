@@ -1,0 +1,80 @@
+/* Add styles for the auto-scroll slider to make it more user-friendly */
+.scroll-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    padding: 8px 12px;
+    background-color: rgba(var(--primary-color-rgb), 0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(var(--primary-color-rgb), 0.2);
+}
+
+.scroll-controls label {
+    font-weight: 500;
+    min-width: 85px;
+}
+
+input.scroll-speed {
+    flex-grow: 1;
+    height: 12px;
+    appearance: none;
+    background: linear-gradient(to right, 
+        rgba(var(--primary-color-rgb), 0.3), 
+        rgba(var(--primary-color-rgb), 0.8));
+    border-radius: 6px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+input.scroll-speed::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+input.scroll-speed::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.scroll-speed-value {
+    min-width: 30px;
+    text-align: center;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Ensure the scrollable content has smooth behavior */
+.scrollable-content {
+    scroll-behavior: smooth;
+}
+
+/* Fix for smoother scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+.scrollable-content {
+    overflow-y: auto;
+    scrollbar-width: thin; /* For Firefox */
+    scrollbar-color: var(--primary-color) transparent; /* For Firefox */
+}
+
+.scrollable-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scrollable-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollable-content::-webkit-scrollbar-thumb {
+    background-color: var(--primary-color);
+    border-radius: 4px;
+}
