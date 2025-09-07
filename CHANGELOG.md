@@ -1,5 +1,13 @@
 # Historial de cambios - TonyTabs
 
+## v1.1.1 - 07/09/2025
+
+### Mejoras adicionales
+
+- Añadidos estilos mejorados para la funcionalidad de auto-scroll
+- Mejor visualización de controles deslizantes
+- Optimización de la experiencia de desplazamiento suave
+
 ## v1.1 - 05/09/2025
 
 ### Nuevas mejoras
